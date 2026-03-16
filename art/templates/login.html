@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Login</title>
+
+<style>
+
+body{
+    margin:0;
+    font-family:Arial;
+
+    background-image: url("{{ url_for('static', filename='img/andrew-west-lor-intro-key-frame-v010_1920x1080.jpg') }}");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+
+.container{
+    width:850px;
+    height:500px;
+
+    background:rgba(255,255,255,0.2);
+
+    border-radius:10px;
+    display:flex;
+    overflow:hidden;
+
+    backdrop-filter:blur(15px);
+    border:1px solid rgba(255,255,255,0.3);
+}
+.left{
+    width:50%;
+    background-image: url("{{ url_for('static', filename='img/ดีไซน์ที่ยังไม่ได้ตั้งชื่อ (12).png') }}");
+    background-size: cover;
+    background-position: center;
+}
+
+.right{
+    width:50%;
+    padding:60px;
+}
+
+h2{
+    margin-bottom:30px;
+    text-align: center; 
+    color: #DAA520;
+
+}
+
+input{
+    width:100%;
+    padding:12px;
+    margin:10px 0;
+    border-radius:20px;
+    border:1px solid #ccc;
+}
+
+button{
+    width:108%;
+    padding:12px;
+    background:#2c3e50;
+    color:white;
+    border:none;
+    border-radius:20px;
+    margin-top:10px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#1a252f;
+}
+
+a{
+    display:block;
+    margin-top:20px;
+    color:#3498db;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="left"></div>
+
+<div class="right">
+
+<h2>LOG IN</h2>
+
+<form method="POST">
+
+<input name="username" placeholder="Username">
+
+<input name="password" type="password" placeholder="Password">
+
+<button type="submit">Log in</button>
+
+</form>
+
+<a href="/register">Register</a>
+
+</div>
+
+</div>
+
+</body>
+</html>

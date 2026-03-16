@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Edit Artwork</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial;
+background:linear-gradient(135deg,#667eea,#764ba2);
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+}
+
+.container{
+width:400px;
+background:white;
+padding:40px;
+border-radius:10px;
+}
+
+input{
+width:100%;
+padding:12px;
+margin:10px 0;
+}
+
+button{
+width:100%;
+padding:12px;
+background:#2c3e50;
+color:white;
+border:none;
+border-radius:20px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>Edit Artwork</h2>
+
+<form method="POST">
+
+<input name="title" value="{{ art.title }}">
+
+<input name="price" value="{{ art.price }}">
+
+<input name="image" value="{{ art.image }}">
+
+<button type="submit">Update</button>
+
+</form>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>Profile</h2>
+
+<img src="{{ user.avatar }}" width="120">
+
+<h3>{{ user.username }}</h3>
+
+<h3>Your Artwork</h3>
+
+<div class="gallery">
+
+{% for art in arts %}
+
+<div class="card">
+
+<img src="{{ art.image }}" width="200">
+
+<h4>{{ art.title }}</h4>
+
+<p>{{ art.price }}</p>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+{% endblock %}

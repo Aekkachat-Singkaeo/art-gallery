@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Register</title>
+
+<style>
+
+body{
+    margin:0;
+    font-family:Arial;
+
+    background-image:url("{{ url_for('static', filename='img/158681493_502329277824806_4880522984898894068_n.jpg') }}");
+    background-size:cover;
+    background-position:center;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+
+.container{
+    width:900px;
+    height:520px;
+
+    background: rgba(255,255,255,0.2);
+    backdrop-filter: blur(10px);
+
+    border-radius:10px;
+    display:flex;
+    overflow:hidden;
+
+    box-shadow:0 20px 40px rgba(0,0,0,0.3);
+}
+
+/* ซ้าย */
+.left{
+    width:50%;
+
+    background-image:url("{{ url_for('static', filename='img/360086400453_2048x1024.png') }}");
+    background-size:cover;
+    background-position:center;
+}
+
+/* ขวา */
+.right{
+    width:50%;
+    padding:60px;
+}
+
+.right h2{
+    margin-bottom:10px;
+    text-align:center;
+    color: #4c3ccc;
+}
+
+.right p{
+    color:gray;
+    margin-bottom:25px;
+}
+
+input{
+    width:100%;
+    padding:12px;
+    margin:10px 0;
+    border:none;
+    border-radius:20px;
+    border-bottom:1px solid #ccc;
+    outline:none;
+}
+
+button{
+    width:108%;
+    padding:12px;
+    background:#2c3e50;
+    color:white;
+    border:none;
+    border-radius:20px;
+    margin-top:10px;
+    cursor:pointer;
+}
+
+button:hover{
+    
+    background:#DAA520;
+    color:white;
+  
+}
+
+.top-link{
+    text-align:right;
+    font-size:14px;
+}
+
+.top-link a{
+    text-decoration:none;
+    font-weight:bold;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="left"></div>
+
+<div class="right">
+
+<div class="top-link">
+Already have an account? <a href="/login">LOGIN</a>
+</div>
+
+<h2>SIGN UP NOW</h2>
+<!-- <p>to share your artworks</p> -->
+
+<form method="POST">
+
+<input name="username" placeholder="Username">
+
+<input name="password" type="password" placeholder="Password">
+
+<button type="submit">LET'S GO</button>
+
+</form>
+
+</div>
+
+</div>
+
+</body>
+</html>
