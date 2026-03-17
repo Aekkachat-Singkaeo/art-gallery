@@ -22,7 +22,7 @@ padding:40px;
 border-radius:10px;
 }
 
-input{
+input, select{
 width:100%;
 padding:12px;
 margin:10px 0;
@@ -35,6 +35,11 @@ background:#2c3e50;
 color:white;
 border:none;
 border-radius:20px;
+cursor:pointer;
+}
+
+button:hover{
+background:#1a252f;
 }
 
 </style>
@@ -49,11 +54,21 @@ border-radius:20px;
 
 <form method="POST">
 
-<input name="title" value="{{ art.title }}">
+<input name="title" value="{{ art.title }}" placeholder="Title">
 
-<input name="price" value="{{ art.price }}">
+<input name="artist" value="{{ art.artist }}" placeholder="Artist">
 
-<input name="image" value="{{ art.image }}">
+<input type="number" name="price" value="{{ art.price }}" placeholder="Price">
+
+<input type="number" name="stock" value="{{ art.stock }}" placeholder="Stock">
+
+<select name="category">
+<option value="book" {% if art.category=='book' %}selected{% endif %}>Book</option>
+<option value="shirt" {% if art.category=='shirt' %}selected{% endif %}>Shirt</option>
+<option value="art" {% if art.category=='art' %}selected{% endif %}>Artwork</option>
+</select>
+
+<input name="image" value="{{ art.image }}" placeholder="Image URL">
 
 <button type="submit">Update</button>
 

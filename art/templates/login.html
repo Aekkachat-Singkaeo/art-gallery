@@ -7,12 +7,11 @@
 
 body{
     margin:0;
-    font-family:Arial;
+    font-family: 'Segoe UI', sans-serif;
 
     background-image: url("{{ url_for('static', filename='img/andrew-west-lor-intro-key-frame-v010_1920x1080.jpg') }}");
     background-size: cover;
     background-position: center;
-    background-repeat: no-repeat;
 
     display:flex;
     justify-content:center;
@@ -20,19 +19,27 @@ body{
     height:100vh;
 }
 
+/* Container */
+
 .container{
-    width:850px;
-    height:500px;
+    width:900px;
+    height:520px;
 
-    background:rgba(255,255,255,0.2);
+    background:rgba(255,255,255,0.15);
+    border-radius:15px;
 
-    border-radius:10px;
     display:flex;
     overflow:hidden;
 
-    backdrop-filter:blur(15px);
-    border:1px solid rgba(255,255,255,0.3);
+    backdrop-filter:blur(20px);
+
+    border:1px solid rgba(255,255,255,0.2);
+
+    box-shadow:0 20px 60px rgba(0,0,0,0.5);
 }
+
+/* LEFT IMAGE */
+
 .left{
     width:50%;
     background-image: url("{{ url_for('static', filename='img/ดีไซน์ที่ยังไม่ได้ตั้งชื่อ (12).png') }}");
@@ -40,45 +47,127 @@ body{
     background-position: center;
 }
 
+/* RIGHT LOGIN */
+
 .right{
     width:50%;
-    padding:60px;
+    padding:40px 60px;
+
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+
+    position:relative;
 }
 
-h2{
-    margin-bottom:30px;
-    text-align: center; 
-    color: #DAA520;
+/* LOGO */
 
+.login-logo{
+    position:absolute;
+    top:-40px;
+    left:50%;
+    transform:translateX(-50%);
+    width:280px;
 }
+
+/* FORM */
+
+form{
+    width:100%;
+    margin-top:100px;
+}
+
+/* INPUT */
 
 input{
+
     width:100%;
-    padding:12px;
-    margin:10px 0;
-    border-radius:20px;
-    border:1px solid #ccc;
+    padding:14px;
+
+    margin:12px 0;
+
+    border-radius:30px;
+
+    border:none;
+
+    outline:none;
+
+    background:rgba(255,255,255,0.8);
+
+    font-size:14px;
+
+    transition:0.3s;
 }
 
+input:focus{
+
+    background:white;
+
+    box-shadow:0 0 10px rgba(52,152,219,0.6);
+
+}
+
+/* BUTTON */
+
 button{
-    width:108%;
-    padding:12px;
-    background:#2c3e50;
-    color:white;
+
+    width:107%;
+
+    padding:14px;
+
+    border-radius:30px;
+
     border:none;
-    border-radius:20px;
-    margin-top:10px;
+
+    background:linear-gradient(45deg,#2c3e50,#3498db);
+
+    color:white;
+
+    font-size:16px;
+
+    font-weight:bold;
+
     cursor:pointer;
+
+    margin-top:15px;
+
+    transition:0.3s;
 }
 
 button:hover{
-    background:#1a252f;
+
+    transform:translateY(-2px);
+
+    box-shadow:0 10px 25px rgba(0,0,0,0.3);
+
+    background:linear-gradient(45deg,#3498db,#2c3e50);
+
 }
 
-a{
-    display:block;
-    margin-top:20px;
-    color:#3498db;
+/* REGISTER */
+
+.register{
+
+    margin-top:30px;
+
+    font-size:14px;
+
+    color:white;
+}
+
+.register a{
+
+    color:#00d9ff;
+
+    text-decoration:none;
+
+    font-weight:bold;
+}
+
+.register a:hover{
+
+    text-decoration:underline;
 }
 
 </style>
@@ -93,19 +182,21 @@ a{
 
 <div class="right">
 
-<h2>LOG IN</h2>
+<img src="{{ url_for('static', filename='img/removebg-preview.png') }}" class="login-logo">
 
 <form method="POST">
 
-<input name="username" placeholder="Username">
+<input name="username" placeholder="Username" required>
 
-<input name="password" type="password" placeholder="Password">
+<input name="password" type="password" placeholder="Password" required>
 
 <button type="submit">Log in</button>
 
 </form>
 
-<a href="/register">Register</a>
+<div class="register">
+Don't have an account? <a href="/register">Register</a>
+</div>
 
 </div>
 

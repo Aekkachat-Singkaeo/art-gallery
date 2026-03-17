@@ -5,172 +5,45 @@
 
 <style>
 
-/* พื้นหลัง */
-body{
-    margin:0;
-    font-family:Arial;
-    background:linear-gradient(135deg,#667eea,#764ba2);
-    min-height:100vh;
+*{
+box-sizing:border-box;
 }
 
-/* navbar */
+body{
+margin:0;
+font-family:'Segoe UI',sans-serif;
+background:linear-gradient(135deg,#667eea,#764ba2);
+min-height:100vh;
+}
+
+/* NAVBAR */
+
 .navbar{
-    background:#2c3e50;
-    color:white;
-    padding:15px 40px;
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
+background:#1f2a38;
+color:white;
+padding:15px 40px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+box-shadow:0 4px 15px rgba(0,0,0,0.4);
+}
+
+
+.navbar h2{
+margin:0;
+letter-spacing:1px;
 }
 
 .navbar a{
-    color:white;
-    text-decoration:none;
-    margin-left:20px;
-    font-weight:bold;
+color:white;
+text-decoration:none;
+margin-left:20px;
+font-weight:600;
+transition:.2s;
 }
 
 .navbar a:hover{
-    color:#3498db;
-}
-
-/* avatar */
-.avatar{
-    width:35px;
-    height:35px;
-    border-radius:50%;
-    object-fit:cover;
-    vertical-align:middle;
-}
-
-/* title */
-.title{
-    text-align:center;
-    margin:40px 0;
-    color:white;
-}
-
-/* search */
-.search-box{
-    text-align:center;
-    margin-bottom:30px;
-}
-
-.search-box input{
-    padding:10px;
-    width:250px;
-    border:none;
-    border-radius:20px;
-    margin-right:10px;
-}
-
-.search-box button{
-    padding:10px 20px;
-    border:none;
-    border-radius:20px;
-    background:#2c3e50;
-    color:white;
-    cursor:pointer;
-}
-
-/* gallery */
-.gallery{
-    width:90%;
-    margin:auto;
-
-    display:grid;
-    grid-template-columns:repeat(auto-fit, 300px);
-    justify-content:center;
-
-    gap:25px;
-}
-
-/* card */
-.card{
-    background:white;
-    border-radius:10px;
-    overflow:hidden;
-    box-shadow:0 10px 20px rgba(0,0,0,0.2);
-    transition:0.3s;
-    max-width:300px;
-}
-
-.card:hover{
-    transform:scale(1.05);
-}
-
-.card img{
-    width:100%;
-    height:200px;
-    object-fit:cover;
-    cursor:pointer;
-}
-
-.card-body{
-    padding:15px;
-}
-
-.price{
-    color:#27ae60;
-    font-weight:bold;
-}
-
-/* buttons */
-.actions{
-    margin-top:10px;
-}
-
-.edit{
-    padding:6px 12px;
-    background:#3498db;
-    color:white;
-    text-decoration:none;
-    border-radius:6px;
-    margin-right:5px;
-}
-
-.delete{
-    padding:6px 12px;
-    background:#e74c3c;
-    color:white;
-    text-decoration:none;
-    border-radius:6px;
-}
-
-/* popup */
-.popup{
-    display:none;
-    position:fixed;
-    top:0;
-    left:0;
-    width:100%;
-    height:100%;
-    background:rgba(0,0,0,0.85);
-    z-index:9999;
-    align-items:center;
-    justify-content:center;
-    flex-direction:column;
-}
-
-.popup img{
-    max-width:80%;
-    max-height:70%;
-    border-radius:12px;
-}
-
-.popup-info{
-    color:white;
-    text-align:center;
-    margin-top:20px;
-}
-
-.close{
-    position:absolute;
-    top:30px;
-    right:40px;
-    font-size:40px;
-    color:white;
-    cursor:pointer;
+color:#4da3ff;
 }
 
 .avatar{
@@ -178,7 +51,265 @@ width:35px;
 height:35px;
 border-radius:50%;
 object-fit:cover;
-margin-right:5px;
+vertical-align:middle;
+margin-right:6px;
+}
+
+/* TITLE */
+
+.title{
+text-align:center;
+margin:40px 0 20px;
+color:white;
+font-size:28px;
+letter-spacing:1px;
+}
+
+/* SEARCH */
+
+.search-box{
+text-align:center;
+margin-bottom:35px;
+}
+
+.search-box input{
+padding:12px 18px;
+width:260px;
+border:none;
+border-radius:30px;
+outline:none;
+}
+
+.search-box button{
+padding:12px 22px;
+border:none;
+border-radius:30px;
+background:#1f2a38;
+color:white;
+cursor:pointer;
+font-weight:bold;
+transition:.2s;
+}
+
+.search-box button:hover{
+background:#34495e;
+}
+
+/* GALLERY */
+
+.gallery{
+width:90%;
+margin:auto;
+display:grid;
+grid-template-columns:repeat(auto-fit,280px);
+justify-content:center;
+gap:30px;
+}
+
+/* CARD */
+
+.card{
+background:white;
+border-radius:12px;
+overflow:hidden;
+box-shadow:0 10px 25px rgba(0,0,0,0.25);
+transition:.3s;
+}
+
+.card:hover{
+transform:translateY(-6px);
+box-shadow:0 15px 35px rgba(0,0,0,0.35);
+}
+
+.card img{
+width:100%;
+height:220px;
+object-fit:cover;
+cursor:pointer;
+}
+
+.card-body{
+padding:18px;
+}
+
+.card-body h3{
+margin:0 0 6px;
+}
+
+.price{
+color:#27ae60;
+font-weight:bold;
+font-size:18px;
+margin:5px 0;
+}
+
+.meta{
+font-size:14px;
+color:#555;
+margin:3px 0;
+}
+
+/* ACTIONS */
+
+.actions{
+display:flex;
+flex-wrap:wrap;
+gap:8px;
+margin-top:14px;
+}
+
+/* ปุ่มพื้นฐาน */
+
+.btn{
+flex:1;
+text-align:center;
+padding:8px 10px;
+border-radius:8px;
+font-size:14px;
+font-weight:600;
+text-decoration:none;
+color:white;
+transition:.2s;
+}
+
+/* Add to cart */
+
+.cart{
+background:#f39c12;
+}
+
+.cart:hover{
+background:#d68910;
+}
+
+/* Buy */
+
+.buy{
+background:#27ae60;
+}
+
+.buy:hover{
+background:#1e8449;
+}
+
+/* Edit */
+
+.edit{
+background:#3498db;
+}
+
+.edit:hover{
+background:#2980b9;
+}
+
+/* Delete */
+
+.delete{
+background:#e74c3c;
+}
+
+.delete:hover{
+background:#c0392b;
+}
+
+.edit{
+padding:6px 14px;
+background:#3498db;
+color:white;
+text-decoration:none;
+border-radius:6px;
+margin-right:6px;
+font-size:14px;
+}
+
+.delete{
+padding:6px 14px;
+background:#e74c3c;
+color:white;
+text-decoration:none;
+border-radius:6px;
+font-size:14px;
+}
+
+/* POPUP */
+
+.popup{
+display:none;
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.92);
+z-index:9999;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+animation:fade .3s;
+}
+
+@keyframes fade{
+from{opacity:0}
+to{opacity:1}
+}
+
+.popup img{
+max-width:70%;
+max-height:70%;
+border-radius:14px;
+box-shadow:0 20px 50px rgba(0,0,0,0.6);
+}
+
+.popup-info{
+color:white;
+text-align:center;
+margin-top:25px;
+}
+
+.popup-info h2{
+margin-bottom:10px;
+}
+
+.popup-info p{
+margin:4px 0;
+font-size:16px;
+}
+
+.close{
+position:absolute;
+top:30px;
+right:40px;
+font-size:42px;
+color:white;
+cursor:pointer;
+}
+
+.buy{
+padding:6px 14px;
+background:#27ae60;
+color:white;
+text-decoration:none;
+border-radius:6px;
+font-size:14px;
+margin-right:6px;
+}
+
+.buy:hover{
+background:#1e8449;
+}
+
+.cart-btn{
+padding:6px 14px;
+background:#f39c12;
+color:white;
+text-decoration:none;
+border-radius:6px;
+font-size:14px;
+margin-right:6px;
+}
+
+.cart-btn:hover{
+background:#d68910;
 }
 
 </style>
@@ -186,20 +317,19 @@ margin-right:5px;
 
 <body>
 
-<!-- NAVBAR -->
 <div class="navbar">
 
-<h2>Art Gallery</h2>
+<h2> Art Gallery </h2>
 
 <div>
-
-
+<a href="/cart">Cart</a>
 <a href="/profile">
 <img src="{{ current_user.avatar }}" class="avatar">
 Profile
 </a>
 
 <a href="/add_art">Add Art</a>
+
 <a href="/logout">Logout</a>
 
 </div>
@@ -210,9 +340,9 @@ Profile
 
 <form method="GET" action="/home" class="search-box">
 
-<input 
-type="text" 
-name="search" 
+<input
+type="text"
+name="search"
 placeholder="Search artwork..."
 value="{{ request.args.get('search','') }}">
 
@@ -227,34 +357,54 @@ value="{{ request.args.get('search','') }}">
 <div class="card">
 
 <img src="{{ art.image }}"
-onclick="openPopup('{{ art.image }}','{{ art.title }}','{{ art.price }}')">
+onclick="openPopup(
+'{{ art.image }}',
+'{{ art.title }}',
+'{{ art.price }}',
+'{{ art.artist }}',
+'{{ art.stock }}',
+'{{ art.category }}'
+)">
 
 <div class="card-body">
 
 <h3>{{ art.title }}</h3>
 
+<p class="meta">Artist : {{ art.artist }}</p>
+
 <p class="price">${{ art.price }}</p>
+
+<p class="meta">Stock : {{ art.stock }}</p>
+
+<p class="meta">Category : {{ art.category }}</p>
 
 <div class="actions">
 
-<a href="/edit_art/{{ art.id }}" class="edit">Edit</a>
+<a href="/add_to_cart/{{ art.id }}" class="btn cart">Add to Cart</a>
 
-<a href="/delete_art/{{ art.id }}"
-class="delete"
+<a href="/buy/{{ art.id }}" class="btn buy">Buy</a>
+
+<a href="/edit_art/{{ art.id }}" class="btn edit">Edit</a>
+
+<a href="/delete_art/{{ art.id }}" 
+class="btn delete"
 onclick="return confirm('Delete this artwork?')">
 Delete
 </a>
 
+
 </div>
 
 </div>
+
 </div>
 
 {% endfor %}
 
 </div>
 
-<!-- Popup -->
+<!-- POPUP -->
+
 <div id="popup" class="popup">
 
 <span class="close" onclick="closePopup()">×</span>
@@ -262,21 +412,30 @@ Delete
 <img id="popup-img">
 
 <div class="popup-info">
+
 <h2 id="popup-title"></h2>
+
 <p id="popup-price"></p>
+<p id="popup-artist"></p>
+<p id="popup-stock"></p>
+<p id="popup-category"></p>
+
 </div>
 
 </div>
 
 <script>
 
-function openPopup(img,title,price){
+function openPopup(img,title,price,artist,stock,category){
 
 document.getElementById("popup").style.display="flex"
 
 document.getElementById("popup-img").src = img
 document.getElementById("popup-title").innerText = title
 document.getElementById("popup-price").innerText = "$"+price
+document.getElementById("popup-artist").innerText = "Artist : " + artist
+document.getElementById("popup-stock").innerText = "Stock : " + stock
+document.getElementById("popup-category").innerText = "Category : " + category
 
 }
 

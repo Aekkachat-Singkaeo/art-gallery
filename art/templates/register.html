@@ -1,100 +1,160 @@
 <!DOCTYPE html>
 <html>
 <head>
-<title>Register</title>
+<title>Create Account</title>
 
 <style>
 
-body{
-    margin:0;
-    font-family:Arial;
-
-    background-image:url("{{ url_for('static', filename='img/158681493_502329277824806_4880522984898894068_n.jpg') }}");
-    background-size:cover;
-    background-position:center;
-
-    display:flex;
-    justify-content:center;
-    align-items:center;
-    height:100vh;
+*{
+box-sizing:border-box;
+font-family:'Segoe UI',sans-serif;
 }
+
+body{
+margin:0;
+
+background-image:url("{{ url_for('static', filename='img/158681493_502329277824806_4880522984898894068_n.jpg') }}");
+background-size:cover;
+background-position:center;
+
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+}
+
+/* CONTAINER */
 
 .container{
-    width:900px;
-    height:520px;
+width:950px;
+height:540px;
 
-    background: rgba(255,255,255,0.2);
-    backdrop-filter: blur(10px);
+background: rgba(255,255,255,0.18);
+backdrop-filter: blur(14px);
 
-    border-radius:10px;
-    display:flex;
-    overflow:hidden;
+border-radius:14px;
+display:flex;
+overflow:hidden;
 
-    box-shadow:0 20px 40px rgba(0,0,0,0.3);
+box-shadow:0 25px 50px rgba(0,0,0,0.4);
 }
 
-/* ซ้าย */
+/* LEFT IMAGE */
+
 .left{
-    width:50%;
-
-    background-image:url("{{ url_for('static', filename='img/360086400453_2048x1024.png') }}");
-    background-size:cover;
-    background-position:center;
+width:50%;
+background-image:url("{{ url_for('static', filename='img/360086400453_2048x1024.png') }}");
+background-size:cover;
+background-position:center;
 }
 
-/* ขวา */
+/* RIGHT FORM */
+
 .right{
-    width:50%;
-    padding:60px;
+width:50%;
+padding:40px 50px;
+display:flex;
+flex-direction:column;
+justify-content:center;
+position:relative;
 }
 
-.right h2{
-    margin-bottom:10px;
-    text-align:center;
-    color: #4c3ccc;
+/* INPUT GROUP */
+
+.input-group{
+margin-bottom:14px;
 }
 
-.right p{
-    color:gray;
-    margin-bottom:25px;
+label{
+font-size:13px;
+color:#333;
 }
 
 input{
-    width:100%;
-    padding:12px;
-    margin:10px 0;
-    border:none;
-    border-radius:20px;
-    border-bottom:1px solid #ccc;
-    outline:none;
+width:100%;
+padding:11px 14px;
+margin-top:5px;
+border:none;
+border-radius:25px;
+background:white;
+outline:none;
 }
 
+/* PASSWORD NOTE */
+
+.password-note{
+font-size:12px;
+color:#555;
+margin-top:4px;
+}
+
+
 button{
-    width:108%;
-    padding:12px;
-    background:#2c3e50;
-    color:white;
-    border:none;
-    border-radius:20px;
-    margin-top:10px;
-    cursor:pointer;
+width:100%;
+padding:12px;
+background:#2c3e50;
+color:white;
+border:none;
+border-radius:25px;
+margin-top:15px;
+cursor:pointer;
+font-weight:bold;
+transition:0.2s;
 }
 
 button:hover{
-    
-    background:#DAA520;
-    color:white;
-  
+background:#d4a017;
 }
 
-.top-link{
-    text-align:right;
-    font-size:14px;
+
+.login-link{
+text-align:center;
+margin-top:18px;
+font-size:14px;
 }
 
-.top-link a{
-    text-decoration:none;
-    font-weight:bold;
+.login-link a{
+text-decoration:none;
+font-weight:bold;
+color:#4c3ccc;
+}
+
+
+#flash-container{
+position:absolute;
+top:10px;
+width:80%;
+left:50%;
+transform:translateX(-50%);
+}
+
+.alert{
+padding:12px;
+margin-bottom:10px;
+border-radius:8px;
+text-align:center;
+font-size:14px;
+color:white;
+animation:fadein 0.4s;
+}
+
+.success{
+background:#2ecc71;
+}
+
+.error{
+background:#e74c3c;
+}
+
+@keyframes fadein{
+from{
+opacity:0;
+transform:translateY(-10px);
+}
+to{
+opacity:1;
+transform:translateY(0);
+}
 }
 
 </style>
@@ -109,26 +169,90 @@ button:hover{
 
 <div class="right">
 
-<div class="top-link">
-Already have an account? <a href="/login">LOGIN</a>
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+{% if messages %}
+
+<div id="flash-container">
+
+{% for category, message in messages %}
+
+<div class="alert {{ category }}">
+{{ message }}
 </div>
 
-<h2>SIGN UP NOW</h2>
-<!-- <p>to share your artworks</p> -->
+{% endfor %}
+
+</div>
+
+{% endif %}
+{% endwith %}
 
 <form method="POST">
 
-<input name="username" placeholder="Username">
+<div class="input-group">
+<label>Username</label>
+<input name="username" placeholder="Enter username" required>
+</div>
 
-<input name="password" type="password" placeholder="Password">
+<div class="input-group">
+<label>Email</label>
+<input name="email" type="email" placeholder="Enter email" required>
+</div>
 
-<button type="submit">LET'S GO</button>
+<div class="input-group">
+<label>Password</label>
+<input name="password" type="password" placeholder="Create password" required>
+<div class="password-note">
+Use at least 6 characters
+</div>
+</div>
+
+<div class="input-group">
+<label>Confirm Password</label>
+<input name="confirm_password" type="password" placeholder="Repeat password" required>
+</div>
+
+<button type="submit">Create Account</button>
 
 </form>
 
+<div class="login-link">
+Already have an account? <a href="/login">Login</a>
 </div>
 
 </div>
+
+</div>
+
+<script>
+
+
+setTimeout(function(){
+
+let alerts = document.querySelectorAll(".alert");
+
+alerts.forEach(function(alert){
+
+alert.style.transition="0.5s";
+alert.style.opacity="0";
+alert.style.transform="translateY(-20px)";
+
+});
+
+},3000);
+
+setTimeout(function(){
+
+let container = document.getElementById("flash-container");
+
+if(container){
+container.remove();
+}
+
+},3500);
+
+</script>
 
 </body>
 </html>

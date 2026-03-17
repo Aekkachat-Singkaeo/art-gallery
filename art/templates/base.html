@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Art Gallery</title>
+
+<style>
+body{
+margin:0;
+font-family:'Segoe UI',sans-serif;
+background:linear-gradient(135deg,#667eea,#764ba2);
+min-height:100vh;
+}
+
+/* NAVBAR */
+
+.navbar{
+background:#1f2a38;
+color:white;
+padding:15px 40px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+
+.navbar a{
+color:white;
+text-decoration:none;
+margin-left:15px;
+}
+
+.navbar a:hover{
+color:#4da3ff;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="navbar">
+<h2>🎨 Art Gallery</h2>
+
+<div>
+<a href="/home">Home</a>
+<a href="/cart">Cart</a>
+<a href="/profile">Profile</a>
+<a href="/logout">Logout</a>
+</div>
+</div>
+
+{% block content %}
+{% endblock %}
+
+</body>
+</html>

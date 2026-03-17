@@ -6,69 +6,46 @@
 <style>
 
 body{
-    margin:0;
-    font-family:Arial;
-    background:linear-gradient(135deg,#667eea,#764ba2);
-    display:flex;
-    justify-content:center;
-    align-items:center;
-    height:100vh;
+margin:0;
+font-family:Arial;
+background:linear-gradient(135deg,#667eea,#764ba2);
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
 }
 
 .container{
-    width:420px;
-    background:white;
-    padding:40px;
-    border-radius:10px;
-    box-shadow:0 20px 40px rgba(0,0,0,0.3);
+width:420px;
+background:white;
+padding:40px;
+border-radius:10px;
+box-shadow:0 20px 40px rgba(0,0,0,0.3);
 }
 
-h2{
-    text-align:center;
-    margin-bottom:20px;
-}
-
-input{
-    width:100%;
-    padding:12px;
-    margin:10px 0;
-    border:none;
-    border-bottom:1px solid #ccc;
+input,select{
+width:100%;
+padding:12px;
+margin:10px 0;
+border:none;
+border-bottom:1px solid #ccc;
 }
 
 button{
-    width:100%;
-    padding:12px;
-    margin-top:20px;
-    border:none;
-    border-radius:20px;
-    background:#2c3e50;
-    color:white;
-    cursor:pointer;
-}
-
-button:hover{
-    background:#1a252f;
-}
-
-.preview{
-    margin-top:15px;
-    text-align:center;
+width:100%;
+padding:12px;
+margin-top:20px;
+border:none;
+border-radius:20px;
+background:#2c3e50;
+color:white;
+cursor:pointer;
 }
 
 .preview img{
-    width:100%;
-    max-height:200px;
-    object-fit:cover;
-    border-radius:8px;
-}
-
-.back{
-    display:block;
-    text-align:center;
-    margin-top:20px;
-    text-decoration:none;
-    color:#3498db;
+width:100%;
+max-height:200px;
+object-fit:cover;
 }
 
 </style>
@@ -83,12 +60,23 @@ button:hover{
 
 <form method="POST" enctype="multipart/form-data">
 
-<input name="title" placeholder="Artwork title">
+<input name="title" placeholder="Artwork title" required>
 
-<input name="price" placeholder="Price">
+<input name="artist" placeholder="Artist name" required>
+
+<input type="number" name="price" placeholder="Price" required>
+
+<input type="number" name="stock" placeholder="Stock" required>
+
+<select name="category" required>
+<option value="">Select Category</option>
+<option value="book">Book</option>
+<option value="shirt">Shirt</option>
+<option value="art">Artwork</option>
+</select>
 
 <h4>Image URL</h4>
-<input name="image_url" id="image_url" placeholder="https://example.com/image.jpg">
+<input name="image_url" id="image_url">
 
 <h4>OR Upload Image</h4>
 <input type="file" name="image_file" id="image_file">
@@ -101,31 +89,29 @@ button:hover{
 
 </form>
 
-<a class="back" href="/home">⬅ Back to Gallery</a>
-
 </div>
 
 <script>
 
-/* preview จาก URL */
-document.getElementById("image_url").addEventListener("input", function(){
-    document.getElementById("preview_img").src = this.value
+document.getElementById("image_url").addEventListener("input",function(){
+document.getElementById("preview_img").src=this.value
 })
 
-/* preview จาก upload */
-document.getElementById("image_file").addEventListener("change", function(e){
+document.getElementById("image_file").addEventListener("change",function(e){
 
-    const file = e.target.files[0]
+const file=e.target.files[0]
 
-    if(file){
-        const reader = new FileReader()
+if(file){
 
-        reader.onload = function(event){
-            document.getElementById("preview_img").src = event.target.result
-        }
+const reader=new FileReader()
 
-        reader.readAsDataURL(file)
-    }
+reader.onload=function(event){
+document.getElementById("preview_img").src=event.target.result
+}
+
+reader.readAsDataURL(file)
+
+}
 
 })
 

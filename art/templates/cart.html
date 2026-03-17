@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Your Cart</title>
+
+<style>
+
+*{
+box-sizing:border-box;
+font-family:'Segoe UI',sans-serif;
+}
+
+body{
+margin:0;
+background:linear-gradient(135deg,#667eea,#764ba2);
+min-height:100vh;
+color:#333;
+}
+
+/* NAVBAR */
+
+.navbar{
+background:#1f2a38;
+color:white;
+padding:15px 40px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+box-shadow:0 4px 15px rgba(0,0,0,0.4);
+}
+
+.navbar h2{
+margin:0;
+}
+
+.navbar a{
+color:white;
+text-decoration:none;
+margin-left:20px;
+font-weight:bold;
+}
+
+.navbar a:hover{
+color:#4da3ff;
+}
+
+/* CONTAINER */
+
+.container{
+width:90%;
+max-width:1000px;
+margin:40px auto;
+background:white;
+padding:30px;
+border-radius:12px;
+box-shadow:0 15px 35px rgba(0,0,0,0.3);
+}
+
+/* TITLE */
+
+.title{
+font-size:28px;
+margin-bottom:20px;
+}
+
+/* TABLE */
+
+table{
+width:100%;
+border-collapse:collapse;
+margin-top:20px;
+}
+
+th{
+background:#1f2a38;
+color:white;
+padding:12px;
+}
+
+td{
+padding:12px;
+text-align:center;
+border-bottom:1px solid #ddd;
+}
+
+tr:hover{
+background:#f5f5f5;
+}
+
+/* REMOVE BUTTON */
+
+.remove{
+background:#e74c3c;
+color:white;
+padding:6px 12px;
+border-radius:6px;
+text-decoration:none;
+font-size:14px;
+}
+
+.remove:hover{
+background:#c0392b;
+}
+
+/* TOTAL BOX */
+
+.total-box{
+margin-top:30px;
+text-align:right;
+}
+
+.total{
+font-size:22px;
+font-weight:bold;
+}
+
+/* BUTTONS */
+
+.buttons{
+margin-top:20px;
+display:flex;
+justify-content:space-between;
+}
+
+.continue{
+background:#3498db;
+color:white;
+padding:10px 18px;
+border-radius:8px;
+text-decoration:none;
+}
+
+.checkout{
+background:#27ae60;
+color:white;
+padding:10px 18px;
+border-radius:8px;
+text-decoration:none;
+font-weight:bold;
+}
+
+.checkout:hover{
+background:#1e8449;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="navbar">
+
+<h2>🎨 Art Gallery</h2>
+
+<div>
+<a href="/home">Home</a>
+<a href="/cart">Cart</a>
+<a href="/profile">Profile</a>
+<a href="/logout">Logout</a>
+</div>
+
+</div>
+
+<div class="container">
+
+<h2 class="title">🛒 Your Cart</h2>
+
+<table>
+
+<tr>
+<th>Artwork</th>
+<th>Price</th>
+<th>Qty</th>
+<th>Total</th>
+<th>Action</th>
+</tr>
+
+{% for item in items %}
+
+<tr>
+
+<td>{{ item.art.title }}</td>
+
+<td>${{ item.art.price }}</td>
+
+<td>{{ item.quantity }}</td>
+
+<td>${{ item.quantity * item.art.price|int }}</td>
+
+<td>
+<a href="/remove_cart/{{ item.id }}" class="remove">Remove</a>
+</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+<div class="total-box">
+
+<p class="total">Total : ${{ total }}</p>
+
+</div>
+
+<div class="buttons">
+
+<a href="/home" class="continue">← Continue Shopping</a>
+
+<a href="#" class="checkout">Checkout</a>
+
+</div>
+
+</div>
+
+</body>
+</html>
